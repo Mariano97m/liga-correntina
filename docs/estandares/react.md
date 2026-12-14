@@ -18,7 +18,7 @@ Stack: React, TypeScript, Vite, Vitest. Además de [general.md](general.md).
 
 ## Arquitectura
 
-```
+```text
 src/
   components/   un componente por archivo, con su test al lado
   hooks/        lógica con estado reutilizable
@@ -48,3 +48,16 @@ src/
 - Vitest + Testing Library. Se busca por rol/label (`getByRole`), no por clase CSS.
 - E2E con Playwright en `e2e/`.
 - Comandos: `npm test`, `npm run e2e`.
+
+## Preferencias adicionales del desarrollador
+
+- Priorizar soluciones simples, claras y fáciles de mantener.
+- Utilizar nombres descriptivos en español para el dominio de la liga.
+- Mantener los componentes pequeños y reutilizables, evitando abstracciones innecesarias.
+- Respetar la arquitectura y los archivos existentes del proyecto.
+- Evitar duplicar código y lógica.
+- Mantener TypeScript estricto y evitar el uso de `any`.
+- No agregar paquetes ni dependencias innecesarias.
+- Mantener los tests existentes sin modificarlos para forzar resultados positivos.
+- Implementar únicamente los requisitos aprobados en la SPEC.
+- Entregar archivos completos cuando se soliciten modificaciones, conservando el código existente que no necesite cambios.
