@@ -43,3 +43,16 @@ tests/Liga.Api.Tests/
 - xUnit + `WebApplicationFactory<Program>`.
 - E2E marcado `[Trait("Category", "E2E")]`.
 - Comandos: `dotnet test --filter "Category!=E2E"` y `dotnet test --filter "Category=E2E"`.
+
+## Preferencias adicionales del desarrollador
+
+- Priorizar soluciones simples, claras y fáciles de mantener.
+- Mantener los endpoints y la lógica de negocio organizados.
+- Utilizar nombres descriptivos en español para el dominio.
+- Respetar la arquitectura Minimal API existente.
+- Evitar duplicar código y lógica.
+- Mantener los modelos como records inmutables.
+- No agregar paquetes NuGet ni dependencias innecesarias.
+- Respetar los límites de líneas establecidos en los estándares generales.
+- Mantener los tests existentes sin modificarlos para forzar resultados.
+- Implementar únicamente los requisitos aprobados en la SPEC.
