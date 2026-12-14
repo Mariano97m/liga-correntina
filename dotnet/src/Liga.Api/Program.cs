@@ -1,3 +1,4 @@
+
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
@@ -30,12 +31,67 @@ List<Partido> partidos =
     new(12, 3, "sportivo", "curupay", null, null),
 ];
 
-app.MapGet("/equipos", () => equipos);
+app.MapGet("/equipos", () => Results.Ok(equipos));
+
+app.MapPost("/partidos", (ActualizarResultado solicitud) =>
+{
+    if (solicitud.GolesLocal is null ||
+        solicitud.GolesVisitante is null ||
+        solicitud.GolesLocal < 0 ||
+        solicitud.GolesVisitante < 0)
+    {
+        return Results.BadRequest();
+    }
+
+    var indice = partidos.FindIndex(p => p.Id == solicitud.Id);
+
+    if (indice == -1)
+    {
+        return Results.NotFound();
+    }
+
+    var partido = partidos[indice] with
+    {
+        GolesLocal = solicitud.GolesLocal,
+        GolesVisitante = solicitud.GolesVisitante
+    };
+
+    partidos[indice] = partido;
+
+    return Results.Ok(partido);
+});
+
+app.MapGet("/equipos/{id}/partidos", (string id) =>
+{
+    var equipoExiste = equipos.Any(e => e.Id == id);
+
+    if (!equipoExiste)
+    {
+        return Results.NotFound();
+    }
+
+    var partidosDelEquipo = partidos
+        .Where(p => p.Local == id || p.Visitante == id)
+        .ToArray();
+
+    return Results.Ok(partidosDelEquipo);
+});
 
 app.Run();
 
 public record Equipo(string Id, string Nombre);
 
-public record Partido(int Id, int Fecha, string Local, string Visitante, int? GolesLocal, int? GolesVisitante);
+public record Partido(
+    int Id,
+    int Fecha,
+    string Local,
+    string Visitante,
+    int? GolesLocal,
+    int? GolesVisitante);
+
+public record ActualizarResultado(
+    int Id,
+    int? GolesLocal,
+    int? GolesVisitante);
 
 public partial class Program;
