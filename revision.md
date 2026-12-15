@@ -15,3 +15,25 @@
 9. **Observación:** se mantienen los endpoints en `Program.cs` porque así lo establecen el README original del módulo y el plan aprobado. Esto entra en conflicto con la separación por archivos indicada en los estándares personalizados. Se priorizó el alcance aprobado, sin reorganizar la arquitectura.
 
 **Nota:** revisión manual; no se ejecutó el agente revisor de Claude Code.
+
+
+---
+
+# Revisión del módulo React: tarjetas de resultados
+
+**Estado:** Aprobado
+
+- HU-1: Cumplida.
+- HU-2: Cumplida.
+- CA-1: Cumplido.
+- CA-2: Cumplido.
+- CA-3: Cumplido.
+- CA-4: Cumplido.
+- Pruebas de componentes: 5/5 aprobadas.
+- Pruebas E2E: 3/3 aprobadas.
+- Prueba manual: aprobada antes de E2E.
+- Compilación: correcta.
+- Sin dependencias nuevas para la funcionalidad.
+- Sin cambios fuera del alcance de la SPEC.
+
+**Resultado:** Revisión manual aprobada contra la SPEC y los estándares general.md y react.md.

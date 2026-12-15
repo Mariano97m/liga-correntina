@@ -1,4 +1,8 @@
-export type Equipo = { id: string; nombre: string }
+
+export type Equipo = {
+  id: string
+  nombre: string
+}
 
 export type Partido = {
   id: number
